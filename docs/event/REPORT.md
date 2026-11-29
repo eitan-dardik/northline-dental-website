@@ -1,6 +1,6 @@
-# Open Morning: results (T+1, read Wed 25 Nov 16:10)
+# Open Morning: results (final, Sun 29 Nov; first read Wed 25 Nov 16:10)
 
-**In one line:** 24 registered against a goal of 30, and 10 people came against 20 (6 of the sign-ups and 4 walk-ups); **7 visit requests for 11 people** came in after the follow-ups, against a goal of 8 bookings, which Denise's team counts at T+7 (Tue 1 Dec).
+**In one line:** 24 registered against a goal of 30, and 10 people came against 20 (6 of the sign-ups and 4 walk-ups); **7 visit requests for 11 people** came in after the follow-ups, and **4 of them booked a visit**, against a goal of 8 bookings (Denise's team, Sun 29 Nov).
 
 ## The funnel (guests only; tests taken out, see the table below)
 
@@ -14,7 +14,7 @@
 | Attended | 6 sign-ups + 4 walk-ups = **10 people** | 6 of 24 sign-ups (5 of the 21 who confirmed, and 1 who couldn't confirm because of a typo in her address) | check-in on the tablet (5), corrected after the event (1), Denise's paper list (4 walk-ups) | Wed 25, 14:20; paper list Tue evening |
 | Followed up | 6 thank-yous + 18 "sorry we missed you" = 24 of 24 sign-ups, 0 failed | — | `registration_emails`, `thank_you` / `missed_you` | Wed 25, 16:05 |
 | Asked for a visit (booking page) | **7 requests, 11 people** | 7 requests after 24 follow-ups | `visit_requests` | Thu 26, 18:15 |
-| Booked a visit | not yet (goal 8) | | Denise, at T+7 | |
+| Booked a visit | **4** (goal 8) | 4 of 7 requests | Denise's team | Sun 29 |
 
 **Why "Reminded" is 0:** the day-before reminder went out on Mon 23 at 14:48 Israel, as planned, but the guests signed up later that day (19:14–19:16), and no second reminder was sent (agreed with the CEO on Mon 23).
 
@@ -32,7 +32,7 @@
 
 ## Visit requests (the booking page)
 
-**7 requests for 11 people** (read Thu 26 Nov 18:15, my tests left out; the last one Wed 25 Nov 19:26), all after the follow-ups at 16:00. Against the goal of **8 bookings**, these are requests, not yet bookings: Denise's team confirms each visit and counts the bookings at T+7.
+**7 requests for 11 people** (read Thu 26 Nov 18:15, my tests left out; the last one Wed 25 Nov 19:26), all after the follow-ups at 16:00. Denise's team followed up the requests: **4 of the 7 led to a booked visit** (Denise, Sun 29 Nov), against the goal of **8 bookings**. Read again Sun 29 Nov 21:12, before the data was deleted: still 7, no new request since Wed 25 Nov 19:26.
 
 | | Requests | People |
 |---|---|---|
@@ -50,7 +50,7 @@
 
 The requests' contact details go to Denise's team by email (query 13), never into this report.
 
-## What guests said (the survey, read Thu 26 Nov 16:55)
+## What guests said (the survey, read Thu 26 Nov 16:55; read again Sun 29 Nov 21:12, before the data was deleted: still 5 answers, the last one Wed 25 Nov 19:11, so nothing new)
 
 - **Answers:** 4 of 24 guests who got a survey link: **2 of 6** from the thank-you, **2 of 18** from "sorry we missed you" (my own test answer left out).
 - **Average rating:** **4.5 out of 5** (2 answers: a 5 and a 4).
@@ -85,7 +85,7 @@ The requests' contact details go to Denise's team by email (query 13), never int
 
 ## Not measurable this time, and why
 
-- **Bookings:** the 7 requests are counted here; which of them became booked visits, Denise's team counts at T+7.
+- **Bookings by channel:** Denise's team counted 4 bookings from the 7 requests; which guest or link each came from isn't recorded, so bookings aren't split by source.
 - **The 4 walk-ups:** no names and no new/existing answer on the paper list, so they are counted here but not in the database.
 - **Why the reminder link brought 13 visitors and 3 sign-ups** although no guest got the reminder email: the link may have been shared; the data can't tell.
 - **People vs devices:** Umami counts devices (sessions), not people.
