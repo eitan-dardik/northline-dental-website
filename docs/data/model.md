@@ -60,6 +60,20 @@ and on both the migration file we used a NOT NULL constraint on some of the colu
 **What would go wrong without it:**
 although the form itself has a function which checks if either is filled, we still need this in case an insert is made via the api.
 without the constraint both fields will be accepted if they are null .
+
+**The field limits (task 14, #128, #35, #36), migration `20261129174554_lead_field_limits.sql`:** one check per rule, so a refused insert names the rule it broke (code `23514` for a check, `23503` for the location's foreign key). The contact form (`ContactForm.jsx`) has the same limits, so the database never refuses what the form allows.
+
+| Column | Rule | Constraint |
+|---|---|---|
+| `name` | not blank, 2 to 100 characters; letters in any language (`דוד כהן`, `José Müller`), spaces, `'` `’` `.` `,` `-`; no digits, no `<` `>` | `leads_name_not_blank`, `leads_name_length`, `leads_name_characters` |
+| `email` | optional; at most 254 characters, English letters, digits and `. _ % + -` before the `@`, a domain with a dot after it | `leads_email_format` |
+| `phone` | optional; 7 to 20 characters: digits, spaces and `+ ( ) . -` (the same rule as the event's registrations) | `leads_phone_format` |
+| `message` | not blank, at most 2000 characters; any language, digits and punctuation, new lines; `<`, `>` and control characters refused | `leads_message_not_blank`, `leads_message_length`, `leads_message_characters` |
+| `source` | only `contact-page` (what the form sends) | `leads_source_contact_page` |
+| `location` | an office in the `locations` table (a foreign key to its name, so `locations.name` is unique); a new lead may only name an active office (a trigger on insert: a check can't read another table) | `leads_location_fk`, `locations_name_unique`, trigger `leads_location_active` |
+
+**Why in the database too:** the publishable key is public, so anyone can send a row straight to the API and skip the form; only the database sees every row. **Why `<` and `>` are refused:** text saved now can run later in the browser of whoever views it as HTML (an admin page, an email); the mailer also escapes every field it puts into an email (`&lt;`), because escaping where the text is shown is the real cure.
+
 ## 6. Migrations, seed data and scratch data
 **In my words:**
 migrations are a step by step blueprint on how the database should be built when running the supabase containers using the supabase start. the actual data (values=rows) isn't part of this and is kept as a seed file that will be added after the migrations are done loading. we do not put real data in this file because seed are uploaded with fake files for testing.
