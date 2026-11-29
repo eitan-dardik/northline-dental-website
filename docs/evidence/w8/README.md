@@ -9,12 +9,12 @@ Israel time unless marked UTC (the clinic is 7 hours behind). **Masking rule for
 | 3 | Go/no-go and freeze | [the go/no-go note](https://github.com/eitan-dardik/northline-dental-website/issues/114#issuecomment-7103072549) (GO, all eight rules pass) · [the freeze notice](https://github.com/eitan-dardik/northline-dental-website/issues/114#issuecomment-7103090834) (Mon 17:00 → Tue 19:00, live `57dd9a8`, revert steps); [img/53-live-deploy.png](img/53-live-deploy.png) |
 | 4 | Run of show, filled in on the day | [RUN-OF-SHOW.md](https://github.com/eitan-dardik/northline-dental-website/blob/dev/docs/event/RUN-OF-SHOW.md): finished Mon 23 (task 55, [PR #219](https://github.com/eitan-dardik/northline-dental-website/pull/219)); filled in on Tue 24 ([PR #222](https://github.com/eitan-dardik/northline-dental-website/pull/222)): the final check (five lines, 16:29–16:35, task 56), a line every 15 minutes 17:00–19:00, and the five problems with heard / what I did / solved (task 57, [#207](https://github.com/eitan-dardik/northline-dental-website/issues/207)); details: [see below](#row-4-the-event) |
 | 5 | Note to Denise | [the note on #114](https://github.com/eitan-dardik/northline-dental-website/issues/114#issuecomment-7138605472), posted before 19:30 (task 58, [#208](https://github.com/eitan-dardik/northline-dental-website/issues/208)) |
-| 6 | Follow-ups with survey links, and promise log | In progress: the dry run and both tests done Wed 14:35 ([see below](#row-6-follow-ups)); the send at 16:00; PROMISES.md and the counts of `thank_you` and `missed_you` after it |
-| 7 | Real numbers, the funnel report and what guests said | To do (Wed 25): REPORT.md, with the survey response rate |
-| 8 | Registration closed, page archived, export sent | To do (Thu 26): the release; the refused test; the date sent |
-| 9 | Retirement note | To do (Thu 26): RETIREMENT.md |
-| 10 | Runbook section | To do (Thu 26): RUNBOOK.md |
-| 11 | Retro | To do (Thu 26): retro.md |
+| 6 | Follow-ups with survey links, and promise log | Wed 25 Nov 16:00: **6 thank-you** (16:00:18–16:00:54) and **18 "sorry we missed you"** (16:00:59–16:02:58), **0 failed**, read back from `registration_emails`; tested first at 14:35 ([see below](#row-6-follow-ups)); [PROMISES.md](https://github.com/eitan-dardik/northline-dental-website/blob/dev/docs/event/PROMISES.md): every promise with its owner, send-by and when it was sent |
+| 7 | Real numbers, the funnel report and what guests said | [REPORT.md](https://github.com/eitan-dardik/northline-dental-website/blob/dev/docs/event/REPORT.md) (task 61, PRs [#223](https://github.com/eitan-dardik/northline-dental-website/pull/223), [#228](https://github.com/eitan-dardik/northline-dental-website/pull/228), [#229](https://github.com/eitan-dardik/northline-dental-website/pull/229); the final version with Denise's bookings in the docs PR of Sun 29): 108 invited, 66 opened, **24 registered**, 21 confirmed, **10 came** (6 sign-ups + 4 walk-ups), 7 visit requests for 11 people, **4 booked** (Denise, Sun 29); survey **4 of 24** answered (17 %), average 4.5 of 5, with their words and no names; test traffic separated per step (task 60) |
+| 8 | Registration closed, page archived, export sent | **Closed and archived:** event-v1.1.0 ([#227](https://github.com/eitan-dardik/northline-dental-website/pull/227), staging [#226](https://github.com/eitan-dardik/northline-dental-website/pull/226)), live Thu 26 Nov 16:45, checked on my phone 16:47 · **desk code removed** on both databases (production 16:33) · **export** to Denise (the CEO) by email Thu 16:43, the call-back list Thu 19:31, my copies deleted · **banner** gone since Tue 24, 10:00 Toronto · **API closed** ([#233](https://github.com/eitan-dardik/northline-dental-website/pull/233)): staging Sat 28, production Sun 29 17:21; a new registration sent straight to the API is refused on all four tables, `401` / `42501` (17:25) · **redirected** to the main site: staging [#234](https://github.com/eitan-dardik/northline-dental-website/pull/234) Sun 16:43, production event-v1.2.0 [#235](https://github.com/eitan-dardik/northline-dental-website/pull/235); every address `302` (staging checked with curl, Sun 16:43; production after the CEO's review); all on [#213](https://github.com/eitan-dardik/northline-dental-website/issues/213); pictures: [see below](#row-8-the-close-down) |
+| 9 | Retirement note | [RETIREMENT.md](https://github.com/eitan-dardik/northline-dental-website/blob/dev/docs/event/RETIREMENT.md) (task 64, [PR #230](https://github.com/eitan-dardik/northline-dental-website/pull/230), with the inventory line; completed Sun 29 in the docs PR): every part of the event off, kept or redirected, with date and owner; closing steps 6–9 dated, with who and the undo, and until when the backups hold copies of the deleted data |
+| 10 | Runbook section | [RUNBOOK.md, "Running an event for a client"](https://github.com/eitan-dardik/northline-dental-website/blob/dev/RUNBOOK.md#running-an-event-for-a-client) ([PR #230](https://github.com/eitan-dardik/northline-dental-website/pull/230)): the steps before (T−21 to T−1), on the day and after (T+1 to T+30, with who does each), and the three things that went wrong with the check that catches each |
+| 11 | Retro | [retro.md](retro.md): five lines (goal, worked, did not work, estimates per week, next time) |
 
 **Moved from earlier weeks:**
 
@@ -136,8 +136,8 @@ Then by time (`where created_at > now() - interval '1 hour'`):
 | Test "missed you", to `+og2302` (not checked in) | 14:35:17 | `250 2.0.0 OK` · `done: 1 sent, 0 failed, of 1` |
 | Both on my phone, mobile data | 14:36–14:39 | the texts as approved; **Book a visit** opens `book/` with its tags; the thank-you survey answered "We already have your answers" (`+og2301` answered it in the phone test, Mon 15:18: one answer per guest holds on production); the "missed you" survey shows only "What kept you away?" |
 | Umami (production), UTM | 14:4x | source `thank-you` 2 views (booking + survey), `missed-you` 1; medium `email`; campaign `2026-11-open-morning` |
-| **The send** | 16:00 | to come |
-| `registration_emails`, read back | | to come |
+| **The send** | 16:00:18–16:02:58 | 6 `thank_you` (16:00:18–16:00:54) and 18 `missed_you` (16:00:59–16:02:58), **0 failed** |
+| `registration_emails`, read back | 16:05 | `thank_you` 6, `missed_you` 18, my test rows left out |
 
 | The thank-you (test) | Its survey: one answer per guest | "Missed you" (test) | Its survey: one question |
 |---|---|---|---|
@@ -146,4 +146,12 @@ Then by time (`where created_at > now() - interval '1 hour'`):
 | Book a visit | Umami: the two sources |
 |---|---|
 | <img width="200" alt="the booking page from the email" src="img/59-booking.jpg" /> | <img width="500" alt="Umami UTM: thank-you 2, missed-you 1" src="img/59-umami-utm.png" /> |
+
+## Row 8: the close-down
+
+**Task 63 ([#213](https://github.com/eitan-dardik/northline-dental-website/issues/213)).** Registration closed as a release (event-v1.1.0: `registration: 'closed'`, staging [#226](https://github.com/eitan-dardik/northline-dental-website/pull/226) first, then production [#227](https://github.com/eitan-dardik/northline-dental-website/pull/227), approved by the CEO), the page archived ("The Open Morning has ended", **Book your visit**, no form), the main site's banner gone. Then the API closed ([#233](https://github.com/eitan-dardik/northline-dental-website/pull/233)) and every event address redirected to the main site ([#234](https://github.com/eitan-dardik/northline-dental-website/pull/234), [#235](https://github.com/eitan-dardik/northline-dental-website/pull/235)).
+
+| Production before event-v1.1.0 (Thu 26) | Production after, on my phone (Thu 16:47) | Staging after ([#226](https://github.com/eitan-dardik/northline-dental-website/pull/226)) | The main site: no Open Morning banner |
+|---|---|---|---|
+| <img width="250" alt="event.holistech.tech before event-v1.1.0: The Open Morning has ended" src="img/63-prod-before.png" /> | <img width="200" alt="phone, event.holistech.tech: The Open Morning has ended, Book your visit, no form" src="img/63-prod-closed.jpg" /> | <img width="250" alt="event-stage: The Open Morning has ended, no form" src="img/63-staging-closed.png" /> | <img width="300" alt="northline.holistech.tech with no Open Morning line" src="img/63-main-no-banner.png" /> |
 
