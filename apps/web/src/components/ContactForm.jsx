@@ -8,34 +8,54 @@ import { track, toProp } from '../lib/analytics/umami.js';
 
 const EMPTY_FORM = { name: '', phone: '', email: '', location: '', message: '' };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_RE = /^[+]?[\d\s()-]{7,20}$/;
+// The same rules as the database (supabase/migrations/20261129174554_lead_field_limits.sql, #128, #35, #36).
+// The form may be stricter (two words in the name), never looser: the database must never refuse what the form allows.
+const NAME_MAX = 100;
+const EMAIL_MAX = 254;
+const PHONE_MAX = 20;
+const MESSAGE_MAX = 2000;
+const NAME_RE = /^[\p{L}\s'\u2019.,-]+$/u;                         // letters in any language, spaces, ' ’ . , -
+const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const PHONE_RE = /^[0-9+().\s-]{7,20}$/;                      // the same rule as the event kit's registrations
+const MESSAGE_BAD_RE = /[<>\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/; // < > and control characters (new lines are fine)
 
 function validate(values) {
 	const errors = {};
+	const name = values.name.trim();
+	const email = values.email.trim();
+	const phone = values.phone.trim();
+	const message = values.message.trim();
 
-	const nameParts = values.name.trim().split(/\s+/).filter(Boolean);
+	const nameParts = name.split(/\s+/).filter(Boolean);
 	if (nameParts.length < 2) {
 		errors.name = 'Please enter your first and last name.';
+	} else if (name.length > NAME_MAX) {
+		errors.name = `Please keep your name under ${NAME_MAX} characters.`;
+	} else if (!NAME_RE.test(name)) {
+		errors.name = 'Please use letters only (spaces, apostrophes and hyphens are fine).';
 	}
 
-	if (values.email.trim() && !EMAIL_RE.test(values.email.trim())) {
-		errors.email = 'Please enter a valid email address.';
+	if (email && (email.length > EMAIL_MAX || !EMAIL_RE.test(email))) {
+		errors.email = 'Please enter a valid email address, like name@example.com.';
 	}
 
-	if (values.phone.trim() && !PHONE_RE.test(values.phone.trim())) {
-		errors.phone = 'Please enter a valid phone number.';
+	if (phone && !PHONE_RE.test(phone)) {
+		errors.phone = 'Please enter a phone number: 7 to 20 digits, spaces, + ( ) . or -.';
 	}
 
 	if (!values.location) {
 		errors.location = 'Please select a location.';
 	}
 
-	if (!values.message.trim()) {
+	if (!message) {
 		errors.message = 'Please tell us how we can help.';
+	} else if (message.length > MESSAGE_MAX) {
+		errors.message = `Please keep your message under ${MESSAGE_MAX} characters.`;
+	} else if (MESSAGE_BAD_RE.test(message)) {
+		errors.message = 'Please remove the < and > signs from your message.';
 	}
 
-	if (!values.phone.trim() && !values.email.trim()) {
+	if (!phone && !email) {
 		errors.contact = 'Please provide a phone number or email so we can reach you.';
 	}
 
@@ -90,7 +110,8 @@ export default function ContactForm() {
 		});
 
 		if (error) {
-			// an error with a code (e.g. 42501) = the API refused it (rejected); no code = no answer at all (network)
+			// an error with a code (e.g. 23514 a rule, 23503 the location, 42501 no permission) = the database
+			// refused it (rejected); no code = no answer at all (network). Either way the guest sees the phone number.
 			track('form_error', { form: 'contact', reason: error.code ? 'rejected' : 'network' });
 			setStatus('error');
 			return;
@@ -123,18 +144,18 @@ export default function ContactForm() {
 		<form onSubmit={handleSubmit} className="contact-form" noValidate>
 			<div className="form-row">
 				<label htmlFor="name">Name</label>
-				<input id="name" name="name" type="text" value={form.name} onChange={handleChange} />
+				<input id="name" name="name" type="text" maxLength={NAME_MAX} value={form.name} onChange={handleChange} />
 				{errors.name && <p className="form-error">{errors.name}</p>}
 			</div>
 			<div className="form-row">
 				<label htmlFor="phone">Phone</label>
-				<input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} />
+				<input id="phone" name="phone" type="tel" maxLength={PHONE_MAX} value={form.phone} onChange={handleChange} />
 				{errors.phone && <p className="form-error">{errors.phone}</p>}
 				{errors.contact && <p className="form-error">{errors.contact}</p>}
 			</div>
 			<div className="form-row">
 				<label htmlFor="email">Email</label>
-				<input id="email" name="email" type="email" value={form.email} onChange={handleChange} />
+				<input id="email" name="email" type="email" maxLength={EMAIL_MAX} value={form.email} onChange={handleChange} />
 				{errors.email && <p className="form-error">{errors.email}</p>}
 				{errors.contact && <p className="form-error">{errors.contact}</p>}
 			</div>
@@ -150,7 +171,18 @@ export default function ContactForm() {
 			</div>
 			<div className="form-row">
 				<label htmlFor="message">How can we help?</label>
-				<textarea id="message" name="message" value={form.message} onChange={handleChange} rows={4} />
+				<textarea
+					id="message"
+					name="message"
+					value={form.message}
+					onChange={handleChange}
+					rows={4}
+					maxLength={MESSAGE_MAX}
+					aria-describedby="message-count"
+				/>
+				<p id="message-count" className="field-hint">
+					{form.message.length} / {MESSAGE_MAX}
+				</p>
 				{errors.message && <p className="form-error">{errors.message}</p>}
 				<p className="field-hint">
 					Please don&rsquo;t include medical or symptom details here — we&rsquo;ll go over that
