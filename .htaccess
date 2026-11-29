@@ -4,3 +4,31 @@
 <IfModule mod_headers.c>
   Header set Cache-Control "no-cache"
 </IfModule>
+
+# The Open Morning is over (retirement note, step 8): every address of the event site redirects to Northline's main site.
+# /book/ (and anything under it) goes to the main site's contact page; every other path, known or unknown, to its home
+# page, so there is no 404 anywhere. 302 (temporary): browsers don't remember it, so the undo (revert the PR) works at
+# once for everyone. The staging event site sends visitors to the main site's staging.
+#
+# How one file serves both sites (the same file is on the event and event-main branches):
+# - The rules are read top to bottom; the first one that matches sends the redirect and stops ([L]).
+# - A RewriteCond applies only to the one RewriteRule right below it.
+# - Rules 1-2 have the condition "the host starts with event-stage.", so only staging visitors match them.
+# - Rules 3-4 have no condition: they catch every request that is not staging, i.e. event.holistech.tech.
+# - Keep the staging rules first: if rules 3-4 were on top, staging visitors would land on the production site.
+# - "^book(/.*)?$" matches book, book/ and book/<anything>; "^" matches every path (each path has a start).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Staging, /book/... -> staging contact page
+  RewriteCond %{HTTP_HOST} ^event-stage\. [NC]
+  RewriteRule ^book(/.*)?$ https://northline-stage.holistech.tech/contact [R=302,L]
+  # 2. Staging, any other path -> staging home page
+  RewriteCond %{HTTP_HOST} ^event-stage\. [NC]
+  RewriteRule ^ https://northline-stage.holistech.tech/ [R=302,L]
+
+  # 3. Production (everything not staging), /book/... -> contact page
+  RewriteRule ^book(/.*)?$ https://northline.holistech.tech/contact [R=302,L]
+  # 4. Production, any other path -> home page
+  RewriteRule ^ https://northline.holistech.tech/ [R=302,L]
+</IfModule>
